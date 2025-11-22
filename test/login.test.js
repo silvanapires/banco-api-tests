@@ -13,6 +13,7 @@ describe('Login', () => {
                     'senha': '123456'
                 })
                 console.log(resposta.status);
+                console.log(resposta.body.token);
                 expect(resposta.status).to.equal(200);
         })
     })
