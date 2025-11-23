@@ -1,6 +1,6 @@
 const request = require('supertest');
 const { expect } = require('chai');
-
+const postLogin = require('../fixtures/postLogin.json');
 
 describe('Login', () => {
     describe('POST /login', () => {
@@ -8,10 +8,7 @@ describe('Login', () => {
             const resposta = await request('http://localhost:3000')
                 .post('/login')
                 .set('Content-Type', 'application/json')
-                .send({ 
-                    'username': 'julio.lima', 
-                    'senha': '123456'
-                })
+                .send(postLogin);
                 console.log(resposta.status);
                 console.log(resposta.body.token);
                 expect(resposta.status).to.equal(200);

@@ -1,8 +1,7 @@
 const request = require('supertest');
-const { obterToken } = require('../helpers/autenticacao');
 
 const obterToken = async (usuario, senha) => {
-    const respostaLogin = await request(process.env.BASE_URL)
+    const res = await request(process.env.BASE_URL)
         .post('/login')
         .set('Content-Type', 'application/json')
         .send({ 
@@ -10,7 +9,7 @@ const obterToken = async (usuario, senha) => {
             'senha': senha
         })
 
-        return respostaLogin.body.token;
+        return res.body.token;
 };
 
 module.exports = {
